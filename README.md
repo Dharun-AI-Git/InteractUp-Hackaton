@@ -3,9 +3,9 @@
 An immersive redesign of [www.interactup.in](https://www.interactup.in), built for the
 **InteractUp National Hackathon — Round 1** (25 Nov → 31 Dec 2026).
 
-Black, white, and grey. High-contrast editorial serif headlines, hairline borders, a
-gold chevron logo mark (the only gold on the page), scroll-driven 3D storytelling, a live
-event calendar with countdowns and filters, and working forms with real validation.
+Black, white, and grey. High-contrast editorial serif headlines, hairline borders, the
+InteractUp logo, scroll-driven 3D storytelling, a live event calendar with countdowns and
+filters, and working forms with real validation.
 
 ---
 
@@ -40,7 +40,7 @@ interactup/
 │   │   ├── page.tsx               # home — composes every section
 │   │   ├── template.tsx           # route transition (opacity only, keeps GSAP pinning safe)
 │   │   ├── not-found.tsx
-│   │   ├── globals.css            # design system: tokens, glass, gold hairlines, motion
+│   │   ├── globals.css            # design system: tokens, glass, hairlines, motion
 │   │   └── events/page.tsx        # /events — full explorer route (code-split)
 │   ├── components/
 │   │   ├── layout/    Navbar.tsx · Footer.tsx
@@ -62,7 +62,7 @@ interactup/
 
 ## Design system
 
-### Colour — monochrome, one gold mark
+### Colour — monochrome
 
 Tokens are RGB triplets in `globals.css` so Tailwind can apply opacity
 (`text-ink/80`, `bg-gold/10`).
@@ -94,7 +94,7 @@ single hero CTA is a brushed silver fill (`.btn-gold`).
 ### Type
 
 - Display: **Playfair Display** (`--font-display`) — 400/500 only, tight tracking,
-  `clamp()` sizes, italic for the gold accent phrase.
+  `clamp()` sizes, italic for the accent phrase.
 - Body: **Inter** (`--font-body`).
 - Labels: 10–11px, uppercase, `letter-spacing: 0.22em` (`tracking-label`).
 - Loaded through `next/font/google` (self-hosted at build time, no layout shift).
@@ -104,15 +104,15 @@ single hero CTA is a brushed silver fill (`.btn-gold`).
 | Class | Look | Where |
 | --- | --- | --- |
 | `.btn-primary` | inverts with the theme — white fill + black text in dark, black fill + white text in light | nav "Join free", event CTA, forms |
-| `.btn-gold` | solid muted-gold gradient, black text | hero CTA only |
-| `.btn-ghost` | transparent, 1px muted-gold border, white text | "Partner with us", secondary links |
+| `.btn-gold` | brushed silver fill, black text | hero CTA only |
+| `.btn-ghost` | transparent, 1px hairline border, white text | "Partner with us", secondary links |
 
 ### Spacing & radius
 
 - Section rhythm: `--space-section: clamp(5rem, 10vw, 9rem)`.
 - Container: `max-width: 1200px`, fluid inline padding.
 - Radius: `--radius-card: 2px` (sharp geometry), pills for buttons and chips.
-- Hairline rule: `.rule` — a 1px gold gradient line.
+- Hairline rule: `.rule` — a 1px gradient hairline.
 
 ### Motion tokens
 
@@ -135,7 +135,7 @@ single hero CTA is a brushed silver fill (`.btn-gold`).
   state, closes on `Escape` / backdrop, locks scroll and pauses Lenis while open.
 - **Newsletter and partner forms** validate inline (required, min length, email regex)
   and animate a success panel + toast.
-- **Scroll spy** underlines the current section in gold; a hairline progress bar tracks
+- **Scroll spy** underlines the current section; a hairline progress bar tracks
   the page.
 - **Theme toggle** persists to `localStorage` (`interactup-theme`); both 3D scenes read
   the theme and switch node, fog and particle colours.
@@ -146,11 +146,11 @@ single hero CTA is a brushed silver fill (`.btn-gold`).
 
 | Scene | What it does | Material |
 | --- | --- | --- |
-| `JourneyScene` | six nodes on a curve; the path draws and the camera rig travels as you scroll | gold line, white + gold nodes, fog matching the theme |
-| `GlobeScene` | particle globe with pulsing city markers | white dots, bright-gold India markers, dim-gold global meets |
+| `JourneyScene` | six nodes on a curve; the path draws and the camera rig travels as you scroll | white + grey nodes, fog matching the theme |
+| `GlobeScene` | particle globe with pulsing city markers | white dots, white India markers, grey global meets |
 
-The hero has no 3D object — it is type, gold hairline rings and grid lines only, and the
-cursor is the normal system cursor.
+The hero has no 3D object — it is type, hairline rings and grid lines only, and the cursor
+is the normal system cursor.
 
 ## Performance notes
 

@@ -2,7 +2,7 @@
 
 **Challenge:** explore www.interactup.in and redesign, develop and deploy your own version of it.
 
-**What this is:** a complete Next.js 14 (App Router) build in a black / white / low-gold
+**What this is:** a complete Next.js 14 (App Router) build in a black / white / grey
 editorial direction — a typographic hero, scroll-driven 3D journey, live event calendar,
 four-audience story, pinned hackathon timeline, impact globe and working forms.
 See `README.md` for the architecture, design tokens and deploy steps.
