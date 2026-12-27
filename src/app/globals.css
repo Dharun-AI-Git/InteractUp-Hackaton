@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   INTERACTUP — DESIGN SYSTEM (black / white / low gold)
+   Tokens: colour, type, spacing, motion, elevation
+   ============================================================ */
+
+:root {
+  /* --- colour (light: warm white base, black ink, same muted gold) --- */
+  --bg: 250 250 248;
+  --bg-soft: 255 255 255;
+  --fg: 10 10 10;
+  --muted: 96 96 96;
+  --line: 10 10 10;
+  --glass: 255 255 255;
+  --glass-alpha: 0.72;
+  --glass-strong-alpha: 0.9;
+
+  /* --- monochrome accent ramp (light theme: dark greys) --- */
+  --gold: 96 96 96;
+  --gold-dim: 132 132 132;
+  --gold-bright: 18 18 18;
+
+  /* --- motion tokens --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+
+  /* --- layout tokens --- */
+  --radius-card: 2px;
+  --radius-pill: 999px;
+  --space-section: clamp(5rem, 10vw, 9rem);
+  --nav-h: 72px;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 10 10 10;
+  --bg-soft: 17 17 17;
+  --fg: 245 245 245;
+  --muted: 138 138 138;
+  --line: 245 245 245;
+  --glass: 17 17 17;
+  --glass-alpha: 0.72;
+  --glass-strong-alpha: 0.88;
+
+  /* --- monochrome accent ramp (dark theme: light greys) --- */
+  --gold: 150 150 150;
+  --gold-dim: 110 110 110;
+  --gold-bright: 232 232 232;
+
+  color-scheme: dark;
+}
+
+* {
+  border-color: rgb(var(--line) / 0.1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(var(--gold) / 0.3);
+  color: rgb(var(--fg));
+}
+
+/* focus rings — visible for keyboard users only */
+:focus-visible {
+  outline: 1px solid rgb(var(--gold-bright));
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line) / 0.16);
+  border-radius: 999px;
+  border: 2px solid rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--gold) / 0.6);
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.15rem, 4vw, 2rem);
+  }
+
+  .section {
+    position: relative;
+    padding-block: var(--space-section);
+  }
+
+  .glass {
+    background: rgb(var(--glass) / var(--glass-alpha));
+    border: 1px solid rgb(var(--gold) / 0.22);
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+  }
+
+  .glass-strong {
+    background: rgb(var(--glass) / var(--glass-strong-alpha));
+    border: 1px solid rgb(var(--gold) / 0.3);
+    backdrop-filter: blur(24px) saturate(130%);
+    -webkit-backdrop-filter: blur(24px) saturate(130%);
+  }
+
+  /* one soft gold gradient — hero line, big numerals */
+  .gradient-text {
+    font-style: italic;
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--fg)) 0%,
+      rgb(var(--fg) / 0.72) 46%,
+      rgb(var(--muted)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-text {
+    color: rgb(var(--gold-bright));
+  }
+
+  /* hairline rule */
+  .rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--gold) / 0.55),
+      transparent
+    );
+  }
+
+  .gradient-ring {
+    position: relative;
+  }
+  .gradient-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgb(var(--gold) / 0.7), transparent 55%, rgb(var(--gold) / 0.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: rgb(var(--gold-bright));
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-pill);
+    padding: 0.8rem 1.5rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    transition: transform var(--dur-fast) var(--ease-out-expo),
+      box-shadow var(--dur-base) var(--ease-out-expo),
+      background-color var(--dur-base) var(--ease-out-expo),
+      color var(--dur-base) var(--ease-out-expo),
+      border-color var(--dur-base) var(--ease-out-expo);
+    will-change: transform;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  /* primary inverts with the theme: white on dark, black on light */
+  .btn-primary {
+    color: rgb(var(--bg));
+    background: rgb(var(--fg));
+    box-shadow: 0 18px 50px -30px rgb(0 0 0 / 0.9);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 0 1px rgb(var(--gold) / 0.5), 0 18px 50px -26px rgb(var(--gold) / 0.45);
+  }
+
+  /* the single hero CTA — a brushed silver fill */
+  .btn-gold {
+    color: rgb(var(--bg));
+    background-image: linear-gradient(180deg, rgb(var(--fg)) 0%, rgb(var(--fg) / 0.74) 100%);
+    box-shadow: 0 18px 50px -30px rgb(var(--fg) / 0.6);
+  }
+  .btn-gold:hover {
+    box-shadow: 0 0 0 1px rgb(var(--fg) / 0.55), 0 22px 60px -28px rgb(var(--fg) / 0.65);
+  }
+
+  .btn-ghost {
+    color: rgb(var(--fg));
+    background: transparent;
+    border: 1px solid rgb(var(--gold) / 0.45);
+  }
+  .btn-ghost:hover {
+    background: rgb(var(--gold) / 0.08);
+    border-color: rgb(var(--gold) / 0.8);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    padding: 0.34rem 0.72rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid rgb(var(--gold) / 0.28);
+    color: rgb(var(--muted));
+  }
+
+  .card {
+    position: relative;
+    border-radius: var(--radius-card);
+    background: rgb(var(--glass) / var(--glass-alpha));
+    border: 1px solid rgb(var(--gold) / 0.22);
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+  }
+
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .grid-lines {
+    background-image: linear-gradient(rgb(var(--line) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.05) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 25%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 25%, transparent 72%);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 42px rgb(var(--fg) / 0.28);
+  }
+  .balance {
+    text-wrap: balance;
+  }
+  .pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .hairline {
+    border-color: rgb(var(--gold) / 0.22);
+  }
+}
+
+/* accessibility: honour reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
